@@ -1,169 +1,140 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink, Github } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Github, ExternalLink, FileText, Phone, Leaf, TrendingUp } from 'lucide-react';
 
 const Projects = () => {
-  const projects = [
+  const ref = useRef(null);
+  const [projects] = useState([
     {
       id: 1,
-      title: "Papex – AI-Powered Document Intelligence Platform",
-      description: "Advanced platform that extracts structured data from documents using OCR and AI technology with dynamic prompt systems.",
-      keyFeatures: [
-        "OCR text extraction with AI processing",
-        "Dynamic prompt system for JSON conversion",
-        "Interactive dashboards with analytics",
-        "Rule-based status tracking system"
-      ],
-      technologies: ["Spring Boot", "React", "PostgreSQL", "AI/ML", "OCR"],
-      codeUrl: "https://github.com/Gokul-o12",
-      liveUrl: null
+      icon: FileText,
+      title: 'Paptra: AI Document Intelligence Platform',
+      description: 'Engineered an end-to-end LLM + NLP extraction pipeline deployed on GCP via FastAPI. Processing 2,000–5,000 enterprise documents per month with measurable accuracy improvements through iterative prompt engineering.',
+      impact: '2,000–5,000 docs/month',
+      stack: ['Python', 'FastAPI', 'LangChain', 'OpenAI API', 'GCP', 'GitHub Actions'],
+      github: 'https://github.com/Gokul-012',
+      live: null
     },
     {
       id: 2,
-      title: "ATOM2 – Business Website",
-      description: "Responsive multi-page business website with smooth navigation, scroll-based animations, and interactive UI components.",
-      keyFeatures: [
-        "Responsive multi-page design",
-        "Smooth scroll-based animations",
-        "Interactive UI components",
-        "Cross-device compatibility optimization"
-      ],
-      technologies: ["Bootstrap", "JavaScript", "HTML/CSS"],
-      codeUrl: "https://github.com/Gokul-o12",
-      liveUrl: null
+      icon: Phone,
+      title: 'AI Factory Supervisor: Voice Workforce Monitoring',
+      description: 'Built an autonomous AI voice agent using Python, Twilio, and Vapi with real-time NLP workflows. Automates daily check-ins for 10+ factory supervisors, completely eliminating manual reporting overhead.',
+      impact: '10+ Supervisors Automated',
+      stack: ['Python', 'Twilio', 'Vapi', 'NLP', 'Prompt Engineering'],
+      github: 'https://github.com/Gokul-012',
+      live: null
     },
     {
       id: 3,
-      title: "Expense Tracker – Personal Expense Tracker App",
-      description: "Responsive application that tracks daily expenses using real-time charts and reports with interactive filters and insights.",
-      keyFeatures: [
-        "Responsive dashboard and entry screens",
-        "Smooth visual charts and transitions",
-        "Interactive filters, categories, and reports",
-        "Cross-device compatibility optimization"
-      ],
-      technologies: ["React", "Spring Boot", "MySQL"],
-      codeUrl: "https://github.com/Gokul-o12",
-      liveUrl: "#"
+      icon: Leaf,
+      title: 'AgriScan AI: Crop Disease Detection',
+      description: 'YOLOv8 computer vision model achieving ~87% detection accuracy across 5+ crop disease classes. End-to-end cloud deployment on GCP with PostgreSQL backend for real-time agricultural monitoring.',
+      impact: '~87% Detection Accuracy',
+      stack: ['Python', 'YOLOv8', 'OpenCV', 'GCP', 'PostgreSQL'],
+      github: 'https://github.com/Gokul-012',
+      live: null
+    },
+    {
+      id: 4,
+      icon: TrendingUp,
+      title: 'Expense Tracker: Full Stack Finance App',
+      description: 'Full-stack finance management application with React.js frontend and Spring Boot REST API backend. Features expense categorization and interactive spending visualization dashboards.',
+      impact: 'Full Stack',
+      stack: ['React.js', 'Spring Boot', 'Java', 'MySQL', 'Maven'],
+      github: 'https://github.com/Gokul-012',
+      live: null
     }
-  ];
+  ]);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2
-      }
-    }
-  };
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          const cards = entry.target.querySelectorAll('.project-card');
+          cards.forEach((card, idx) => {
+            card.style.animationDelay = `${idx * 0.1}s`;
+            card.classList.add('slide-up');
+          });
+        }
+      },
+      { threshold: 0.2 }
+    );
 
-  const cardVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, 
-      y: 0,
-      transition: {
-        duration: 0.6,
-        ease: "easeOut"
-      }
-    }
-  };
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="projects" className="py-20 px-4 bg-gray-50 dark:bg-gray-800/50">
+    <section id="projects" className="py-24 px-4 relative">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
-        >
-          <motion.div variants={cardVariants} className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Featured Projects
-            </h2>
-            <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-              A showcase of my recent work and the technologies I've used to bring ideas to life
-            </p>
-          </motion.div>
+        <h2 className="text-5xl md:text-6xl font-bold text-center mb-4">
+          Featured <span className="gradient-text-teal-violet">Projects</span>
+        </h2>
+        <p className="text-center text-slate-400 mb-16 max-w-2xl mx-auto">
+          A showcase of my AI/ML systems deployed to production
+        </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project) => (
-              <motion.div
+        <div ref={ref} className="grid md:grid-cols-2 gap-6">
+          {projects.map((project, idx) => {
+            const Icon = project.icon;
+            return (
+              <div
                 key={project.id}
-                variants={cardVariants}
-                whileHover={{ 
-                  y: -8,
-                  transition: { duration: 0.3 }
-                }}
-                className="bg-white dark:bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-gray-700 group flex flex-col h-full"
+                className="project-card surface-dark rounded-xl overflow-hidden border border-slate-800 hover:border-teal card-hover slide-up flex flex-col"
               >
-                {/* Project Title */}
-                <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4 line-clamp-2">
-                  {project.title}
-                </h3>
-
-                {/* Project Description */}
-                <p className="text-gray-600 dark:text-gray-300 mb-6 text-sm leading-relaxed">
-                  {project.description}
-                </p>
-
-                {/* Key Features */}
-                <div className="mb-6 flex-grow">
-                  <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Key Features:</h4>
-                  <ul className="space-y-1">
-                    {project.keyFeatures.map((feature, index) => (
-                      <li key={index} className="text-xs text-gray-600 dark:text-gray-300 flex items-start gap-2">
-                        <span className="w-1 h-1 bg-blue-500 rounded-full mt-2 flex-shrink-0"></span>
-                        {feature}
-                      </li>
-                    ))}
-                  </ul>
+                {/* Header with icon and impact badge */}
+                <div className="p-6 border-b border-slate-800 bg-gradient-to-r from-slate-900 to-slate-800/50">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className="text-teal">
+                      <Icon size={32} />
+                    </div>
+                    <span className="impact-badge">{project.impact}</span>
+                  </div>
+                  <h3 className="text-xl font-bold text-white">{project.title}</h3>
                 </div>
 
-                {/* Technologies */}
-                <div className="mb-6">
-                  <h4 className="text-sm font-semibold text-gray-900 dark:text-white mb-2">Technologies:</h4>
+                {/* Body */}
+                <div className="p-6 flex-1">
+                  <p className="text-slate-300 mb-6 leading-relaxed">
+                    {project.description}
+                  </p>
+
                   <div className="flex flex-wrap gap-2">
-                    {project.technologies.map((tech, index) => (
-                      <span
-                        key={index}
-                        className="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-xs font-medium"
-                      >
+                    {project.stack.map((tech, sidx) => (
+                      <span key={sidx} className="skill-chip">
                         {tech}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Action Buttons */}
-                <div className="flex gap-3 mt-auto">
+                {/* Footer */}
+                <div className="p-6 border-t border-slate-800 flex gap-3">
                   <a
-                    href={project.codeUrl}
+                    href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gray-900 dark:bg-gray-700 text-white rounded-lg hover:bg-gray-800 dark:hover:bg-gray-600 transition-colors text-sm font-medium"
+                    className="flex-1 btn-primary text-center"
                   >
-                    <Github className="w-4 h-4" />
+                    <Github size={18} className="inline mr-2" />
                     Code
                   </a>
-                  {project.liveUrl && project.liveUrl !== "#" && (
+                  {project.live && (
                     <a
-                      href={project.liveUrl}
+                      href={project.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 flex items-center justify-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all text-sm font-medium"
+                      className="flex-1 btn-secondary text-center"
                     >
-                      <ExternalLink className="w-4 h-4" />
+                      <ExternalLink size={18} className="inline mr-2" />
                       Live
                     </a>
                   )}
                 </div>
-              </motion.div>
-            ))}
-          </div>
-        </motion.div>
+              </div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );
